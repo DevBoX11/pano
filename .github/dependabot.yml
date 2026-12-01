@@ -1,0 +1,20 @@
+# Bağımlılık güncellemeleri: haftada bir, toplu tek PR. Güvenlik açığı düzeltmeleri hemen gelir.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /core
+    schedule: { interval: weekly, day: monday, time: "09:00", timezone: Europe/Istanbul }
+    groups:
+      php: { patterns: ["*"] }
+    open-pull-requests-limit: 3
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: weekly, day: monday, time: "09:00", timezone: Europe/Istanbul }
+    groups:
+      web: { patterns: ["*"] }
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }

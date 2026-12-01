@@ -1,0 +1,304 @@
+/* Giriş sayfası: göl fotoğrafının üstünde yüzen sıvı cam (Liquid Glass'tan esinlenir). */
+:root {
+  --ink: #12201F; --muted: rgba(18, 32, 31, .66); --accent: #1F6A70; --accent-2: #2C8C93; --danger: #A8321F;
+  --glass: rgba(246, 250, 252, .52); --glass-edge: rgba(255, 255, 255, .75); --field: rgba(255, 255, 255, .58); --field-line: rgba(255, 255, 255, .7);
+  --ring: rgba(31, 106, 112, .28); --shade: rgba(9, 28, 40, .38);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #EEF4F3; --muted: rgba(238, 244, 243, .68); --accent: #7FD3D6; --accent-2: #5BB9BE; --danger: #FF9A86;
+    --glass: rgba(14, 22, 30, .5); --glass-edge: rgba(255, 255, 255, .22); --field: rgba(255, 255, 255, .1); --field-line: rgba(255, 255, 255, .16);
+    --ring: rgba(127, 211, 214, .3); --shade: rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  color: var(--ink); font: 15px/1.5 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+  min-height: 100%; display: grid; align-items: center; justify-items: center; padding: 24px 16px; position: relative; overflow-x: hidden;
+  background: #73939B url(assets/login/gol.webp) 62% 50% / cover no-repeat fixed;
+}
+@media (max-width: 1200px) { body { background-image: url(assets/login/gol-1200.webp); } }
+/* Fotoğrafın üstünde hafif bir gölge: cam kutu ve yazılar her yerde okunsun */
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 20% 50%, var(--shade), transparent 60%), linear-gradient(to top, rgba(0, 0, 0, .25), transparent 40%); }
+@media (prefers-color-scheme: dark) { body::before { background: linear-gradient(rgba(4, 10, 18, .45), rgba(4, 10, 18, .55)); } }
+@media (min-width: 900px) { body { justify-items: start; padding-left: max(8vw, 56px); } }
+@media (max-width: 899px) { body { align-items: end; padding-bottom: max(16px, env(safe-area-inset-bottom)); background-position: 72% 50%; background-attachment: scroll; } }
+
+/* ---------- cam kutu ---------- */
+main {
+  width: min(400px, 100%); position: relative; z-index: 1; isolation: isolate;
+  padding: 30px 28px 26px; border-radius: 32px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%), var(--glass);
+  -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(255, 255, 255, .18), inset 0 0 0 .5px rgba(255, 255, 255, .35),
+    inset 0 0 30px -10px rgba(255, 255, 255, .45),
+    0 2px 6px rgba(0, 20, 30, .08), 0 40px 80px -30px rgba(0, 25, 40, .55);
+  animation: rise .7s cubic-bezier(.2, .9, .25, 1) both;
+}
+/* kenarda kırılan ışık: sol üstten gelen parlaklık */
+main::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.2px; pointer-events: none;
+  background: linear-gradient(140deg, var(--glass-edge), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+@media (prefers-color-scheme: dark) {
+  main { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 .5px rgba(255, 255, 255, .1), inset 0 0 30px -12px rgba(255, 255, 255, .14), 0 40px 80px -30px rgba(0, 0, 0, .8); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { main { animation: none; } }
+@media (prefers-reduced-transparency: reduce) { main { background: #F6FAFA; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) { main { background: #121C22; } }
+
+.brand { display: flex; align-items: center; gap: 10px; font: 600 20px/1 Fredoka, Figtree, sans-serif; margin-bottom: 22px; }
+.mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(180deg, #ff7a52, #fa5d35); color: #fff; font: 700 19px/1 Figtree, sans-serif; box-shadow: 0 2px 6px rgba(250, 93, 53, .3); }
+h1 { font: 600 28px/1.12 Fredoka, Figtree, sans-serif; margin: 0 0 6px; }
+p { margin: 0 0 16px; color: var(--muted); }
+label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px 4px; }
+
+/* alanlar: camın içine gömülü, yumuşak köşeli */
+input {
+  width: 100%; height: 46px; padding: 0 16px; font: inherit; color: var(--ink);
+  background: var(--field); border: 1px solid var(--field-line); border-radius: 15px;
+  box-shadow: inset 0 1px 2px rgba(0, 20, 30, .08); transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+input::placeholder { color: var(--muted); }
+input:focus { outline: none; border-color: var(--accent); background: rgba(255, 255, 255, .78); box-shadow: 0 0 0 4px var(--ring); }
+@media (prefers-color-scheme: dark) { input:focus { background: rgba(255, 255, 255, .14); } }
+
+/* asıl düğme: renkli cam kapsül */
+button { font: 600 15px/1 Figtree, sans-serif; cursor: pointer; }
+#go {
+  width: 100%; height: 48px; margin-top: 16px; border: 0; border-radius: 999px; color: #fff;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -6px 12px -6px rgba(0, 0, 0, .25), 0 10px 22px -10px rgba(20, 90, 100, .8);
+  transition: transform .15s, filter .2s;
+}
+@media (prefers-color-scheme: dark) { #go { color: #062022; } }
+#go:hover { filter: brightness(1.07); }
+#go:active { transform: scale(.98); }
+#go:disabled { opacity: .6; cursor: progress; }
+.alt {
+  width: 100%; height: 46px; margin-top: 10px; border-radius: 999px; color: var(--ink);
+  background: var(--field); border: 1px solid var(--field-line); display: flex; align-items: center; justify-content: center; gap: 9px; transition: background-color .2s;
+}
+.alt:hover { background: rgba(255, 255, 255, .75); }
+@media (prefers-color-scheme: dark) { .alt:hover { background: rgba(255, 255, 255, .16); } }
+.alt svg { width: 18px; height: 18px; }
+.or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12.5px; margin: 16px 0 0; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--field-line); }
+
+/* ---------- robot doğrulaması ---------- */
+.human {
+  display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 10px 14px 10px 10px;
+  border-radius: 18px; background: var(--field); border: 1px solid var(--field-line);
+}
+.hbox {
+  flex: none; width: 30px; height: 30px; padding: 0; border-radius: 10px; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .85); border: 1.5px solid rgba(18, 32, 31, .28); transition: background-color .2s, border-color .2s;
+}
+@media (prefers-color-scheme: dark) { .hbox { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .3); } }
+.hbox:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ring); }
+.hbox svg { width: 18px; height: 18px; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .25s cubic-bezier(.3, 1.5, .5, 1); }
+.human[data-state="working"] .hbox { border-color: transparent; border-top-color: var(--accent); border-right-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; background: transparent; }
+.human[data-state="done"] .hbox { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .human[data-state="done"] .hbox { color: #062022; } }
+.human[data-state="done"] .hbox svg { opacity: 1; transform: none; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .human[data-state="working"] .hbox { animation-duration: 2.4s; } }
+.htext { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.htext b { font-size: 14px; font-weight: 600; }
+.htext span { font-size: 11.5px; color: var(--muted); }
+.hshield { width: 22px; height: 22px; flex: none; color: var(--muted); }
+
+.lrow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.lrow label { margin-right: auto; }
+.link { background: none; border: 0; padding: 2px 4px; margin: 0; color: var(--accent); font: 600 13px/1.4 Figtree, sans-serif; cursor: pointer; border-radius: 6px; }
+.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.back { text-align: center; margin: 12px 0 0; }
+.ok { color: var(--ink); background: var(--field); border: 1px solid var(--field-line); border-radius: 14px; padding: 10px 14px; font-size: 13.5px; margin: 12px 0 0; }
+.ok:empty { display: none; }
+.err { color: var(--danger); font-size: 13.5px; font-weight: 500; margin: 12px 0 0 4px; min-height: 1px; }
+.err:empty { display: none; }
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+
+/* telefonda kutu daha sıkı: fotoğraf üstte görünsün */
+@media (max-width: 899px) {
+  main { padding: 22px 20px 20px; border-radius: 28px; }
+  main .brand { margin-bottom: 12px; }
+  main h1 { font-size: 24px; }
+  main p { margin-bottom: 8px; }
+  main label { margin-top: 10px; }
+  main input { height: 44px; }
+  #go { margin-top: 14px; }
+  main .or { margin-top: 12px; }
+}
+
+/* ======================================================================
+   Yeni tasarım (?evo=1, <html data-evo>): kenara yaslanan cam sayfa.
+   Karar: impeccable concept-seed + kullanıcı seçimi "A"; kurallar docs/DESIGN.md "Giriş sayfası (başlık 8)".
+   apple-design §12 (paralel panel: karartma yok, ağır cam), §14 (azaltma tercihleri), §15 (tipografi);
+   emil-design-eng (tek giriş anı, ease-out); impeccable craft-floor (kontrast, odak, seçim, durumlar);
+   mobile-native (telefonda alttan sayfa, 16 px alan yazısı). Bayrak kapalıyken yukarıdaki görünüm birebir kalır.
+   ====================================================================== */
+.place, .foot { display: none; }
+
+:root[data-evo] {
+  --e-ink: #1c1c1e; --e-muted: #5c5c62; --e-faint: #6a6a6f;
+  --e-primary: hsl(211 100% 45%); --e-primary-press: hsl(211 100% 40%); --e-link: #0060c0;
+  --e-danger: #c4001a; --e-success: hsl(135 59% 40%);
+  --e-sheet: rgba(250, 250, 252, .88); --e-field: #fff; --e-line: rgba(0, 0, 0, .1); --e-soft: rgba(0, 0, 0, .04);
+  --e-ring: hsl(211 100% 45% / .24); --e-ease: cubic-bezier(.23, 1, .32, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-evo] {
+    --e-ink: #f5f5f7; --e-muted: #a8a8ad; --e-faint: #98989d;
+    --e-primary: hsl(211 100% 45%); --e-primary-press: hsl(211 100% 40%); --e-link: #4da3ff;
+    --e-danger: #ff6961; --e-success: hsl(135 64% 50%);
+    --e-sheet: rgba(30, 30, 32, .8); --e-field: rgba(255, 255, 255, .07); --e-line: rgba(255, 255, 255, .12); --e-soft: rgba(255, 255, 255, .06);
+    --e-ring: hsl(211 100% 55% / .4);
+  }
+}
+:root[data-evo] ::selection { background: hsl(211 100% 45% / .22); }
+:root[data-evo] body { display: block; padding: 0; color: var(--e-ink); background-position: 30% 50%; caret-color: var(--e-primary); }
+/* fotoğraf olduğu gibi kalır; yalnız sol alttaki yazı için hafif bir alt gölge */
+:root[data-evo] body::before { background: linear-gradient(to top, rgba(0, 0, 0, .3), transparent 32%); }
+@media (prefers-color-scheme: dark) {
+  /* koyu temada fotoğraf akşama döner: parlak gökyüzü koyu camın yanında göz almasın */
+  :root[data-evo] body::before { background: linear-gradient(rgba(4, 10, 18, .42), rgba(4, 10, 18, .58)); }
+}
+
+/* fotoğrafın altyazısı (masaüstü) */
+:root[data-evo] .place {
+  display: grid; position: fixed; left: 48px; bottom: 40px; margin: 0; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .4); z-index: 1;
+}
+:root[data-evo] .place b { font: 600 13px/1.3 Figtree, sans-serif; }
+:root[data-evo] .place span { font-size: 12.5px; color: rgba(255, 255, 255, .82); }
+
+/* ---------- sayfa (sheet): ağır cam, karartma yok ---------- */
+:root[data-evo] main {
+  position: fixed; top: 12px; right: 12px; bottom: 12px; width: min(452px, calc(100% - 24px));
+  display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+  padding: 28px 40px 18px; border-radius: 16px;
+  background: var(--e-sheet);
+  -webkit-backdrop-filter: blur(40px) saturate(140%); backdrop-filter: blur(40px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 0 0 .5px rgba(0, 0, 0, .08), 0 24px 60px -20px rgba(0, 20, 40, .45);
+  animation: evo-sheet-in 320ms var(--e-ease) both;
+}
+:root[data-evo] main::before { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root[data-evo] main { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 .5px rgba(255, 255, 255, .08), 0 24px 60px -20px rgba(0, 0, 0, .7); }
+}
+/* cam hafif ölçek ve kaymayla gelir (apple §12). Aynı öğede backdrop-filter varken filter: blur canlandırılmaz:
+   Safari'de giriş anında cam bulanıklığı sıçrayabiliyor (impeccable bitiş denetimi) */
+@keyframes evo-sheet-in { from { opacity: 0; transform: translateX(16px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* dikey düzen: marka üstte, içerik ortada, güvenlik satırı altta */
+:root[data-evo] .brand { font-size: 17px; gap: 10px; margin-bottom: auto; padding-bottom: 28px; }
+:root[data-evo] .mark { width: 28px; height: 28px; border-radius: 7px; font-size: 14.5px; box-shadow: none; }
+:root[data-evo] h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 6px; }
+:root[data-evo] main > p:not(.foot) { color: var(--e-muted); font-size: 13px; max-width: 36ch; margin: 0 0 22px; }
+:root[data-evo] form { margin-bottom: 28px; }
+:root[data-evo] label { font: 500 12.5px/1.2 Figtree, sans-serif; color: var(--e-ink); margin: 14px 0 7px 2px; letter-spacing: .005em; }
+:root[data-evo] #step1 > div:first-child label, :root[data-evo] #step2 label { margin-top: 0; }
+
+/* alanlar */
+:root[data-evo] input {
+  height: 40px; padding: 0 12px; font-size: 14px; color: var(--e-ink); border-radius: 10px;
+  background: var(--e-field); border: 1px solid var(--e-line); box-shadow: none;
+  transition: border-color 140ms var(--e-ease), box-shadow 140ms var(--e-ease);
+}
+:root[data-evo] input::placeholder { color: var(--e-faint); }
+:root[data-evo] input:focus { background: var(--e-field); border-color: var(--e-primary); box-shadow: 0 0 0 3.5px var(--e-ring); }
+
+/* asıl düğme: panelin düğmesiyle aynı dil (düz renk, basınca .97) */
+:root[data-evo] #go {
+  height: 40px; margin-top: 18px; border-radius: 10px; color: #fff; font: 600 14px/1 Figtree, sans-serif;
+  background: var(--e-primary); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 2px rgba(0, 0, 0, .14);
+  transition: background-color 120ms var(--e-ease), transform 120ms var(--e-ease), opacity 120ms;
+}
+@media (hover: hover) { :root[data-evo] #go:hover { filter: none; background: var(--e-primary-press); } }
+:root[data-evo] #go:active { transform: scale(.97); }
+:root[data-evo] #go:focus-visible { outline: none; box-shadow: 0 0 0 3.5px var(--e-ring); }
+:root[data-evo] #go:disabled { opacity: .55; }
+:root[data-evo] .alt {
+  height: 40px; margin-top: 0; border-radius: 10px; font: 500 14px/1 Figtree, sans-serif; color: var(--e-ink);
+  background: var(--e-field); border: 1px solid var(--e-line); transition: background-color 120ms var(--e-ease), transform 120ms var(--e-ease);
+}
+@media (hover: hover) { :root[data-evo] .alt:hover { background: var(--e-soft); } }
+:root[data-evo] .alt:active { transform: scale(.97); }
+:root[data-evo] .alt:focus-visible { outline: none; box-shadow: 0 0 0 3.5px var(--e-ring); }
+:root[data-evo] .alt svg { width: 17px; height: 17px; }
+:root[data-evo] .or { color: var(--e-faint); font-size: 12px; margin: 18px 0; }
+:root[data-evo] .or::before, :root[data-evo] .or::after { background: var(--e-line); }
+
+/* robot doğrulaması: sakin satır; tamamlanınca yeşil onay */
+:root[data-evo] .human { margin-top: 16px; padding: 9px 12px 9px 10px; gap: 10px; border-radius: 10px; background: var(--e-soft); border: 0; }
+:root[data-evo] .hbox { width: 22px; height: 22px; border-radius: 6px; background: var(--e-field); border: 1.5px solid var(--e-line); }
+:root[data-evo] .hbox svg { width: 13px; height: 13px; transition: opacity 140ms var(--e-ease), transform 200ms var(--e-ease); }
+:root[data-evo] .human[data-state="working"] .hbox { border-color: transparent; border-top-color: var(--e-primary); border-right-color: var(--e-primary); }
+:root[data-evo] .human[data-state="done"] .hbox { background: var(--e-success); border-color: var(--e-success); color: #fff; }
+:root[data-evo] .htext b { font: 500 13px/1.25 Figtree, sans-serif; }
+:root[data-evo] .htext span { color: var(--e-muted); }
+:root[data-evo] .hshield { width: 18px; height: 18px; color: var(--e-faint); }
+
+:root[data-evo] .link { color: var(--e-link); font: 500 12.5px/1.4 Figtree, sans-serif; }
+:root[data-evo] .link:focus-visible { box-shadow: 0 0 0 3px var(--e-ring); }
+:root[data-evo] .err { color: var(--e-danger); font-size: 13px; margin: 14px 0 0 2px; }
+:root[data-evo] .ok { color: var(--e-ink); background: var(--e-soft); border: 0; border-radius: 10px; font-size: 13px; margin-top: 14px; }
+
+/* alt satır: hangi panele, şifreli bağlantıyla girildiği */
+:root[data-evo] .foot {
+  display: flex; align-items: center; gap: 6px; margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--e-line);
+  color: var(--e-faint); font-size: 11.5px; max-width: none;
+}
+:root[data-evo] .foot svg { width: 13px; height: 13px; flex: none; }
+:root[data-evo] .foot #host::before { content: "·"; margin-right: 6px; }
+:root[data-evo] .foot #host:empty { display: none; }
+/* https değilse "şifreli" iddiası ve kilit gösterilmez; yalnız adres kalır */
+:root[data-evo] .foot[data-plain] svg, :root[data-evo] .foot[data-plain] #sec { display: none; }
+:root[data-evo] .foot[data-plain] #host::before { content: none; }
+
+/* ---------- telefon: alttan açılan sayfa, fotoğraf üstte görünür ---------- */
+@media (max-width: 899px) {
+  :root[data-evo] .place { display: none; }
+  /* fotoğraf sayfanın üstündeki alana sığar: gök, tepe ve göl görünür */
+  :root[data-evo] body { background-size: auto 42dvh; background-position: 56% 0; background-attachment: scroll; }
+  :root[data-evo] main {
+    top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 92dvh;
+    border-radius: 16px 16px 0 0; padding: 22px 20px max(14px, env(safe-area-inset-bottom));
+    animation-name: evo-sheet-up;
+  }
+  :root[data-evo] .brand { margin-bottom: 0; padding-bottom: 16px; }
+  :root[data-evo] h1 { font-size: 24px; }
+  :root[data-evo] main > p:not(.foot) { margin-bottom: 14px; }
+  :root[data-evo] form { margin-bottom: 18px; }
+  :root[data-evo] input { height: 44px; font-size: 16px; } /* 16 px: iPhone odakta sayfayı büyütmesin */
+  :root[data-evo] #go, :root[data-evo] .alt { height: 44px; }
+  :root[data-evo] .foot { margin-top: 0; }
+}
+@keyframes evo-sheet-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* ---------- erişilebilirlik tercihleri (apple §14) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-evo] main { animation: evo-fade 200ms ease both; }
+  :root[data-evo] #go:active, :root[data-evo] .alt:active { transform: none; }
+}
+@keyframes evo-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-evo] main { background: #f6f6f8; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) { :root[data-evo] main { background: #1c1c1e; } }
+@media (prefers-contrast: more) {
+  :root[data-evo] main { background: #fff; border: 1px solid #000; }
+  :root[data-evo] input, :root[data-evo] .alt { border-color: #000; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root[data-evo] main { background: #000; border-color: #fff; }
+  :root[data-evo] input, :root[data-evo] .alt { border-color: #fff; }
+}

@@ -1,0 +1,75 @@
+name: Site takibi
+
+# Saatte bir canlı panel yoklanır (adresi depo değişkeni PANEL_HOST; tanımlı değilse iş atlanır). Panel yanıt vermezse "Panel erişilemiyor" başlıklı bir konu (issue)
+# açılır; GitHub bunu sana e-postayla bildirir. Panel geri gelince konu kendiliğinden kapanır ve kesinti süresi yazılır.
+# SSL sertifikasının bitmesine 14 günden az kalırsa da uyarı açılır.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/uptime.yml']
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  yokla:
+    if: vars.PANEL_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SITE: ${{ vars.PANEL_HOST }}
+    steps:
+      - name: Paneli yokla
+        id: yokla
+        run: |
+          ok=false; detay=""
+          for i in 1 2 3; do
+            out=$(curl -sS -o /tmp/body -w '%{http_code} %{time_total}' --max-time 20 -H 'X-Pano: 1' "https://$SITE/api.php?action=status" 2>&1) || true
+            kod=${out%% *}; sure=${out#* }
+            if [ "$kod" = "200" ] && grep -q '"ok":true' /tmp/body; then ok=true; break; fi
+            detay="Deneme $i: HTTP ${kod:-yanıt yok} (${out})"
+            sleep 20
+          done
+          surum=$(grep -o '"version":"[^"]*"' /tmp/body 2>/dev/null | cut -d'"' -f4 || true)
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          echo "detay=$detay" >> "$GITHUB_OUTPUT"
+          echo "Durum: $ok · sürüm ${surum:-?} · yanıt ${sure:-?} sn"
+          bitis=$(echo | openssl s_client -servername "$SITE" -connect "$SITE:443" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 || true)
+          if [ -n "$bitis" ]; then
+            kalan=$(( ( $(date -d "$bitis" +%s) - $(date +%s) ) / 86400 ))
+            echo "Sertifika: $kalan gün kaldı ($bitis)"
+            echo "sertifika=$kalan" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Kesinti konusunu aç ya da kapat
+        run: |
+          gh label create kesinti --color B60205 --description "Site takibi: panel erişilemiyor" --force >/dev/null 2>&1 || true
+          acik=$(gh issue list --label kesinti --state open --json number,createdAt -q '.[0] // empty | "\(.number) \(.createdAt)"')
+          simdi=$(TZ=Europe/Istanbul date '+%d.%m.%Y %H:%M')
+          if [ "${{ steps.yokla.outputs.ok }}" != "true" ]; then
+            if [ -z "$acik" ]; then
+              gh issue create --label kesinti --title "Panel erişilemiyor ($simdi)" --body "$(printf 'https://%s 3 denemede de yanıt vermedi.\n\n%s\n\nYapılacaklar:\n1. Siteyi tarayıcıda aç.\n2. Açılmıyorsa hPanel'"'"'de sitenin durumuna ve kaynak sınırlarına bak.\n\nPanel geri gelince bu konu kendiliğinden kapanır.' "$SITE" "${{ steps.yokla.outputs.detay }}")"
+            fi
+          elif [ -n "$acik" ]; then
+            no=${acik%% *}; bas=$(date -d "${acik#* }" +%s); dk=$(( ( $(date +%s) - bas ) / 60 ))
+            gh issue close "$no" --comment "Panel yeniden yanıt veriyor ($simdi). Kesinti en az ${dk} dakika sürdü (takip saatte bir yapıldığı için gerçek süre 1 saate kadar daha uzun olabilir)."
+          fi
+
+      - name: Sertifika uyarısı
+        if: steps.yokla.outputs.sertifika != '' && steps.yokla.outputs.sertifika < 14
+        run: |
+          gh label create sertifika --color FBCA04 --description "Site takibi: SSL sertifikası bitiyor" --force >/dev/null 2>&1 || true
+          if [ -z "$(gh issue list --label sertifika --state open --json number -q '.[0].number')" ]; then
+            gh issue create --label sertifika --title "SSL sertifikasının bitmesine ${{ steps.yokla.outputs.sertifika }} gün kaldı" \
+              --body "Hostinger sertifikayı normalde kendisi yeniler. Yenilenmediyse hPanel > Güvenlik > SSL bölümünden yenile. Yenilenince bu konuyu kapatabilirsin."
+          fi

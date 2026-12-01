@@ -1,0 +1,62 @@
+{
+    "name": "moganbox/pano",
+    "type": "project",
+    "description": "Oyun stüdyosu paneli (Laravel)",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "ext-ctype": "*",
+        "ext-fileinfo": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "ext-pdo": "*",
+        "laravel/framework": "^13.44.1",
+        "ext-tokenizer": "*"
+    },
+    "require-dev": {
+        "brianium/paratest": "^7.20",
+        "driftingly/rector-laravel": "^2.1",
+        "larastan/larastan": "^3.0",
+        "laravel/boost": "^2.10",
+        "laravel/pint": "^1.25",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.9",
+        "phpunit/phpunit": "^12.5.12",
+        "rector/rector": "^2.2",
+        "roave/security-advisories": "dev-latest"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "platform": {
+            "php": "8.3.36"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "suggest": {
+        "ext-sodium": "Gizli değerler XChaCha20-Poly1305 ile şifrelenir (yoksa AES-256-GCM)",
+        "ext-zip": "Panel içinden güncelleme ve veri yedeği",
+        "ext-curl": "Bağlantı önizlemesi ve GitHub güncellemesi"
+    }
+}

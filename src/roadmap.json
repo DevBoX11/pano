@@ -1,0 +1,108 @@
+[
+ {
+  "v": "v4.31.0",
+  "name": "Açık kaynak sürüm",
+  "current": true,
+  "items": [
+   [
+    "Panelin adı kurulumda belirlenir, Sistem sayfasından değiştirilir",
+    1
+   ],
+   [
+    "Görev tahtası, kilometre taşları, zaman çizelgesi ve odak zamanlayıcısı",
+    1
+   ],
+   [
+    "Oyun tasarım belgesi: tasarım sütunları, özellik kartları, ekonomi tabloları, benzer oyun araştırması",
+    1
+   ],
+   [
+    "Görsel fikir panosu, şablonlar ve paylaşım bağlantısı",
+    1
+   ],
+   [
+    "Oyun testleri: oturumlar, notlar, notlardan hata ve görev",
+    1
+   ],
+   [
+    "Finans: çift taraflı kayıt, hesap planı, TCMB kuru, mizan ve muhasebeci paketi",
+    1
+   ],
+   [
+    "Raporlar: anahtarla gelen günlük PDF raporlar ve onaylı değişiklikler",
+    1
+   ],
+   [
+    "Çok kullanıcılı projeler, modül modül yetki, bildirimler, proje yedeği ve kota",
+    1
+   ],
+   [
+    "Güvenlik: iki adımlı doğrulama, geçiş anahtarı, robot doğrulaması, imzalı güncelleme",
+    1
+   ],
+   [
+    "Yapay zekâ bağlantısı (MCP + OAuth): Claude ve ChatGPT panelde senin yetkinle çalışır",
+    1
+   ]
+  ]
+ },
+ {
+  "v": "v4.32",
+  "name": "Pano: şablonlar ve oturumlar",
+  "next": true,
+  "items": [
+   [
+    "Ek şablonlar: sprint retrospektifi, kullanıcı yolculuğu",
+    0
+   ],
+   [
+    "Oylama (nokta oyu) ve geri sayım sayacı",
+    0
+   ],
+   [
+    "Emoji tepkileri ve çıkartmalar",
+    0
+   ],
+   [
+    "Kartları gruplama ve kilitleme",
+    0
+   ]
+  ]
+ },
+ {
+  "v": "v4.33",
+  "name": "Pano: ekip çalışması",
+  "items": [
+   [
+    "Kartlara yorum ve @bahsetme",
+    0
+   ],
+   [
+    "Canlı imleçler ve kim nerede (aynı anda düzenleme)",
+    0
+   ]
+  ]
+ },
+ {
+  "v": "v4.34",
+  "name": "Pano: zengin içerik",
+  "items": [
+   [
+    "YouTube, Figma ve Sketchfab gömme kartları",
+    0
+   ],
+   [
+    "3D model önizleme kartı (.glb)",
+    0
+   ],
+   [
+    "Akış şeması şekilleri ve bağlayıcılar",
+    0
+   ],
+   [
+    "PDF olarak dışa aktarma",
+    0
+   ]
+  ]
+ }
+]

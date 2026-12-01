@@ -1,0 +1,998 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tasarım belirteçleri. Görünüm Apple'ın Liquid Glass tasarım dilinden esinlenir: içerik altta, gezinme ve denetimler üstte yüzen cam katmanda. */
+@layer base {
+  :root {
+    --background: 240 11% 96%;
+    --foreground: 240 3% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 3% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 3% 11%;
+    /* Okyanus mavisi: beyaz yazıyla AA karşıtlık (4,6:1) için 50% yerine 45% açıklık */
+    --primary: 211 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    /* Dolgu rengi (beyaz yazılı düğme, rozet, seçili menü öğesi). Varsayılan: ana renk */
+    --primary-fill: var(--primary);
+    --secondary: 240 6% 92%;
+    --secondary-foreground: 240 3% 20%;
+    --muted: 240 7% 94%;
+    /* İkincil yazı: cam yüzeylerde de 4,5:1 üstünde kalsın diye koyulaştırıldı (45% → 40%) */
+    --muted-foreground: 240 3% 40%;
+    --accent: 211 100% 95%;
+    --accent-foreground: 211 100% 36%;
+    --destructive: 3 100% 59%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 135 59% 46%;
+    --warning: 40 100% 48%;
+    --info: 280 68% 58%;
+    --pink: 349 100% 59%;
+    --teal: 189 62% 44%;
+    --orange: 28 100% 50%;
+    --border: 240 6% 90%;
+    --input: 240 5% 84%;
+    --ring: 211 100% 45%;
+    --shadow: 240 10% 10%;
+    /* Durum renklerinin yazı tonları: açık zeminde okunur koyulukta (dolgu ve nokta için --success vb. kalır) */
+    --success-fg: 140 70% 27%;
+    --destructive-fg: 2 78% 41%;
+    --warning-fg: 33 92% 31%;
+    --info-fg: 280 55% 42%;
+    /* Görev disiplin etiketlerinin yazı açıklığı (her renk tonunda okunur) */
+    --disc-l: 27%;
+    --sidebar: 240 9% 97%;
+    --radius: 0.75rem;
+    /* Cam malzeme: gövde rengi, kenar ışığı (rim), yansıma (spec), gölge, kart saydamlığı, arka plan ışıması */
+    --glass: 0 0% 100%;
+    --rim: 0.55;
+    --spec: 0.95;
+    --lg-shadow: 0.2;
+    --card-a: 0.74;
+    --amb: 1;
+  }
+  :root[data-accent='lake'] {
+    --primary: 185 51% 34%;
+    --ring: 185 51% 34%;
+    --accent: 185 40% 94%;
+    --accent-foreground: 185 51% 26%;
+  }
+  :root[data-accent='reed'] {
+    --primary: 92 50% 33%;
+    --ring: 92 50% 33%;
+    --accent: 92 35% 93%;
+    --accent-foreground: 92 50% 24%;
+  }
+  :root[data-accent='sunset'] {
+    --primary: 11 58% 43%;
+    --ring: 11 58% 43%;
+    --accent: 11 60% 95%;
+    --accent-foreground: 11 55% 34%;
+  }
+  :root[data-accent='lilac'] {
+    --primary: 276 58% 50%;
+    --ring: 276 58% 50%;
+    --accent: 280 70% 96%;
+    --accent-foreground: 280 60% 38%;
+  }
+  .dark {
+    --disc-l: 76%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
+    --card: 240 3% 11%;
+    --card-foreground: 0 0% 96%;
+    --popover: 240 3% 14%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 210 100% 52%;
+    --primary-foreground: 0 0% 100%;
+    /* Koyu temada mavi dolgu bir ton koyu: beyaz yazı 4,5:1 üstünde kalır. Yazı ve simgelerdeki mavi (--primary) aynı kalır */
+    --primary-fill: 211 100% 43%;
+    --secondary: 240 2% 18%;
+    --secondary-foreground: 240 5% 88%;
+    --muted: 240 3% 15%;
+    --muted-foreground: 240 4% 66%;
+    --accent: 211 60% 16%;
+    --accent-foreground: 210 100% 66%;
+    --destructive: 3 100% 61%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 135 64% 50%;
+    --warning: 40 100% 52%;
+    --info: 280 85% 65%;
+    --pink: 348 100% 61%;
+    --teal: 189 70% 56%;
+    --orange: 36 100% 52%;
+    --border: 240 3% 19%;
+    --input: 240 3% 26%;
+    --ring: 210 100% 52%;
+    --shadow: 0 0% 0%;
+    --success-fg: 135 60% 62%;
+    --destructive-fg: 3 100% 71%;
+    --warning-fg: 40 100% 62%;
+    --info-fg: 280 90% 78%;
+    --sidebar: 240 3% 9%;
+    --glass: 240 5% 22%;
+    --rim: 0.1;
+    --spec: 0.24;
+    --lg-shadow: 0.8;
+    --card-a: 0.56;
+    --amb: 1.15;
+  }
+  .dark[data-accent='lake'] {
+    --primary-fill: var(--primary);
+    --primary: 184 47% 62%;
+    --ring: 184 47% 62%;
+    --primary-foreground: 185 40% 9%;
+    --accent: 184 30% 15%;
+    --accent-foreground: 184 47% 75%;
+  }
+  .dark[data-accent='reed'] {
+    --primary-fill: var(--primary);
+    --primary: 85 42% 55%;
+    --ring: 85 42% 55%;
+    --primary-foreground: 85 40% 8%;
+    --accent: 85 25% 14%;
+    --accent-foreground: 85 42% 72%;
+  }
+  .dark[data-accent='sunset'] {
+    --primary-fill: var(--primary);
+    --primary: 12 79% 66%;
+    --ring: 12 79% 66%;
+    --primary-foreground: 12 40% 8%;
+    --accent: 12 30% 15%;
+    --accent-foreground: 12 79% 78%;
+  }
+  .dark[data-accent='lilac'] {
+    --primary-fill: var(--primary);
+    --primary: 259 66% 72%;
+    --ring: 259 66% 72%;
+    --primary-foreground: 259 40% 10%;
+    --accent: 259 25% 17%;
+    --accent-foreground: 259 66% 82%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    letter-spacing: -0.011em;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Klavye odağı her yerde görünür (ortak standart). Kendi odak stilini çizen bileşenler (halka, kenarlık,
+     gölge ya da zemin) bu çizgiyi almaz; yazı alanları da almaz. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.6);
+    outline-offset: 1px;
+  }
+  [class*='focus-visible:ring']:focus-visible,
+  [class*='focus-visible:shadow']:focus-visible,
+  [class*='focus-visible:border']:focus-visible,
+  [class*='focus-visible:outline']:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [contenteditable]:focus-visible,
+  .ProseMirror:focus-visible,
+  .cm-editor *:focus-visible {
+    outline: none;
+  }
+  /* Kaydırılan bölgeler (sayfa, tablo) odağı içten gösterir */
+  div[tabindex='0']:focus-visible,
+  section[tabindex='0']:focus-visible {
+    outline-offset: -2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-evo]) *,
+    :root:not([data-evo]) *::before,
+    :root:not([data-evo]) *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .md {
+    @apply text-[15px] leading-7;
+    overflow-wrap: anywhere;
+  }
+  .md > :first-child {
+    margin-top: 0;
+  }
+
+  .md h1,
+  .md h2,
+  .md h3,
+  .md h4 {
+    @apply font-semibold tracking-tight leading-tight mt-6 mb-2;
+  }
+  .md h1 {
+    @apply text-2xl;
+  }
+  .md h2 {
+    @apply text-xl;
+  }
+  .md h3 {
+    @apply text-lg;
+  }
+  .md h4 {
+    @apply text-base;
+  }
+  .md p {
+    @apply my-2;
+  }
+  .md ul,
+  .md ol {
+    @apply my-2 pl-6;
+  }
+  .md ul {
+    list-style: disc;
+  }
+  .md ol {
+    list-style: decimal;
+  }
+  .md li {
+    @apply my-1;
+  }
+  .md li.task-list-item {
+    list-style: none;
+    margin-left: -1.25rem;
+  }
+  .md li.task-list-item input {
+    @apply mr-2 accent-[hsl(var(--primary))] align-middle;
+  }
+  .md blockquote {
+    @apply my-3 border-l-4 border-primary bg-accent/60 rounded-r-lg px-4 py-1;
+  }
+  .md code {
+    @apply rounded bg-muted px-1.5 py-0.5 text-[13px];
+  }
+  .md pre {
+    @apply my-3 rounded-lg bg-muted p-3 overflow-x-auto;
+  }
+  .md pre code {
+    @apply bg-transparent p-0;
+  }
+  .md table {
+    @apply my-3 w-full border-collapse text-sm;
+  }
+  .md th,
+  .md td {
+    @apply border px-3 py-1.5 text-left align-top;
+  }
+  .md th {
+    @apply bg-muted font-semibold;
+  }
+  .md a {
+    @apply text-primary underline underline-offset-2;
+  }
+  .md hr {
+    @apply my-6;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  /* ---------- Liquid Glass ---------- */
+  /* Zemin: içerik katmanının arkasındaki yumuşak renk ışıması. Cam yüzeyler rengini buradan ve altından geçen içerikten alır. */
+  .ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(58% 48% at 6% 0%, hsl(var(--primary) / calc(0.26 * var(--amb))), transparent 72%),
+      radial-gradient(44% 44% at 96% 4%, hsl(var(--info) / calc(0.22 * var(--amb))), transparent 72%),
+      radial-gradient(50% 50% at 100% 100%, hsl(var(--pink) / calc(0.17 * var(--amb))), transparent 72%),
+      radial-gradient(54% 54% at 0% 100%, hsl(var(--teal) / calc(0.2 * var(--amb))), transparent 72%),
+      radial-gradient(38% 38% at 52% 56%, hsl(var(--orange) / calc(0.08 * var(--amb))), transparent 72%);
+  }
+
+  /* Cam: arkasını bulandırır ve doygunlaştırır; üst kenarda yansıma, çevrede ince ışık halkası, altında yumuşak gölge. */
+  .lg {
+    --lg-a: 0.6;
+    --lg-b: 0.34;
+    --lg-blur: 22px;
+    position: relative;
+    isolation: isolate;
+    background-image: linear-gradient(135deg, hsl(var(--glass) / var(--lg-a)), hsl(var(--glass) / var(--lg-b)));
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(185%);
+    backdrop-filter: blur(var(--lg-blur)) saturate(185%);
+    box-shadow:
+      inset 0 0 0 0.5px hsl(0 0% 100% / var(--rim)),
+      inset 0 1px 0 0 hsl(0 0% 100% / var(--spec)),
+      inset 0 -1px 0 0 hsl(0 0% 100% / calc(var(--spec) * 0.25)),
+      inset 0 0 22px -6px hsl(0 0% 100% / calc(var(--spec) * 0.4)),
+      0 0 0 0.5px hsl(var(--shadow) / 0.06),
+      0 2px 4px -1px hsl(var(--shadow) / 0.06),
+      0 16px 36px -16px hsl(var(--shadow) / var(--lg-shadow));
+  }
+  /* Kenar ışığı: sol üstten gelen ışığın camın kenarında kırılması */
+  .lg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      140deg,
+      hsl(0 0% 100% / var(--spec)) 0%,
+      hsl(0 0% 100% / 0) 26%,
+      hsl(0 0% 100% / 0) 70%,
+      hsl(0 0% 100% / calc(var(--spec) * 0.6)) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
+  }
+  /* Kalın cam: menüler, pencereler ve sayfalar için (yazı her zeminde okunur) */
+  .lg-thick {
+    --lg-a: 0.92;
+    --lg-b: 0.82;
+    --lg-blur: 40px;
+  }
+  /* Berrak cam: renkli içeriğin (karşılama kartı gibi) üstünde */
+  .lg-clear {
+    --lg-a: 0.24;
+    --lg-b: 0.1;
+    --lg-blur: 14px;
+    --rim: 0.3;
+    --spec: 0.7;
+    --glass: 0 0% 100%;
+  }
+  /* İmleci izleyen ışık: cam, hareketle birlikte canlanır */
+  .lg-live::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), hsl(0 0% 100% / calc(var(--spec) * 0.5)), transparent 68%);
+  }
+  .lg-live:hover::after {
+    opacity: 1;
+  }
+  /* Masaüstü kabuğu: kenar çubuğu, araç çubuğu ve durum çubuğu pencereye yapışık, köşesiz, gölgesiz. */
+  .shell-side,
+  .shell-bar {
+    --lg-a: 0.5;
+    --lg-b: 0.4;
+    --lg-blur: 30px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .shell-side::before,
+  .shell-bar::before {
+    display: none;
+  }
+  .shell-side {
+    box-shadow: inset -0.5px 0 0 hsl(var(--foreground) / 0.12);
+  }
+  .shell-bar {
+    box-shadow: inset 0 -0.5px 0 hsl(var(--foreground) / 0.12);
+  }
+  .shell-status {
+    box-shadow: inset 0 0.5px 0 hsl(var(--foreground) / 0.12);
+    /* Durum çubuğu ince bir şerit: bulanıklık gerekmiyor */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: none;
+    background-color: hsl(var(--glass) / 0.55);
+  }
+  /* Sayfa başlığını araç çubuğuna taşıdıysa yedek başlık gizlenir */
+  [data-slot='title']:not(:empty) + .tb-fallback {
+    display: none;
+  }
+  /* İçerik yüzeyi: tablo, editör ve tahta için daha opak cam (okunurluk) */
+  .surface {
+    border-radius: 10px;
+    background: hsl(var(--glass) / 0.78);
+    box-shadow:
+      inset 0 0 0 0.5px hsl(var(--foreground) / 0.1),
+      0 1px 2px hsl(var(--shadow) / 0.05);
+  }
+  /* Yan panel camı: süzgeçler, inceleme paneli */
+  .side-pane {
+    background: hsl(var(--card) / 0.62);
+    box-shadow: inset 0 0 0 0.5px hsl(var(--foreground) / 0.1);
+  }
+
+  /* Koyu temada düz mavi dolgular dolgu tonunu kullanır (açık temada ve öteki vurgu renklerinde fark yok) */
+  .dark .bg-primary,
+  .dark .data-\[highlighted\]\:bg-primary[data-highlighted],
+  .dark .data-\[selected\=true\]\:bg-primary[data-selected='true'],
+  .dark .focus-visible\:bg-primary:focus-visible,
+  .dark .hover\:bg-primary:hover {
+    background-color: hsl(var(--primary-fill));
+  }
+
+  /* Renkli cam: yalnızca asıl eylemler için */
+  .lg-tint {
+    --tint: var(--primary-fill);
+    background-image: linear-gradient(180deg, hsl(var(--tint) / 0.95), hsl(var(--tint) / 1));
+    box-shadow:
+      inset 0 1px 0 hsl(0 0% 100% / 0.5),
+      inset 0 0 0 0.5px hsl(0 0% 100% / 0.22),
+      inset 0 -8px 12px -8px hsl(0 0% 0% / 0.18),
+      0 1px 2px hsl(var(--tint) / 0.3),
+      0 8px 18px -8px hsl(var(--tint) / 0.65);
+  }
+  .lg-tint:hover {
+    filter: brightness(1.07) saturate(1.05);
+  }
+  /* Kaydırma kenarı: içerik üstteki cam hapların altına girerken sert bir çizgi ya da renkli bir şerit olmadan,
+     kendi saydamlığı azalarak ve bulanıklaşarak zemine karışır. Renk katmanı yoktur; böylece hiçbir yerde dikiş izi oluşmaz. */
+  .edge-fade {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 0.5) 24px, #000 78px);
+    mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 0.5) 24px, #000 78px);
+  }
+  @media (min-width: 1024px) {
+    /* Masaüstünde araç çubuğu pencereye yapışık; içerik altından geçmez */
+    .edge-fade {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+  @media (max-width: 1023px) {
+    /* Telefonda alttaki sekme çubuğunun altında da aynı yumuşak geçiş */
+    .edge-fade {
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        rgb(0 0 0 / 0.5) 24px,
+        #000 78px,
+        #000 calc(100% - 96px),
+        rgb(0 0 0 / 0.45) calc(100% - 30px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        rgb(0 0 0 / 0.5) 24px,
+        #000 78px,
+        #000 calc(100% - 96px),
+        rgb(0 0 0 / 0.45) calc(100% - 30px),
+        transparent 100%
+      );
+    }
+  }
+  /* Kademeli bulanıklık şeridi. Pencerenin tamamına yayılır (kenar çubuğunun altından da geçer), bu yüzden yan kenarı görünmez. */
+  .scroll-edge {
+    position: absolute;
+    left: -340px;
+    right: 0;
+    top: 0;
+    height: 92px;
+    z-index: 10;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+  }
+  .scroll-edge-bottom {
+    top: auto;
+    bottom: 0;
+    transform: scaleY(-1);
+  }
+
+  /* Izgara hücreleri içeriğinden dar olabilsin: geniş tablolar sayfayı değil, kendi kutusunu kaydırır (telefonda yana taşma olmaz) */
+  main :where(.grid) > * {
+    min-width: 0;
+  }
+
+  /* İçerik kartları: zeminin rengini hafifçe geçiren yüzeyler (bulanıklık yok, kaydırma akıcı kalır) */
+  .ui-card {
+    @apply rounded-[10px] text-card-foreground;
+    background-color: hsl(var(--card) / var(--card-a));
+    box-shadow:
+      inset 0 0 0 0.5px hsl(0 0% 100% / var(--rim)),
+      inset 0 1px 0 hsl(0 0% 100% / var(--spec)),
+      0 0 0 0.5px hsl(var(--shadow) / 0.05),
+      0 1px 2px hsl(var(--shadow) / 0.04),
+      0 14px 32px -18px hsl(var(--shadow) / 0.18);
+  }
+  .ui-card-header {
+    @apply flex min-h-[40px] flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-foreground/[.06] px-3.5 py-1.5;
+  }
+  .ui-card-title {
+    @apply text-[13px] font-semibold leading-tight tracking-[-0.01em] text-foreground;
+  }
+  .ui-card-body {
+    @apply p-3.5;
+  }
+  .ui-card-footer {
+    @apply flex items-center justify-end gap-2 border-t border-foreground/[.06] px-3.5 py-2.5;
+  }
+  .ui-table {
+    @apply w-full border-collapse text-[13px];
+  }
+  .ui-table th {
+    @apply h-7 whitespace-nowrap border-b border-foreground/[.08] px-2.5 text-left align-middle text-[11.5px] font-medium text-muted-foreground first:pl-3.5 last:pr-3.5;
+  }
+  .ui-table td {
+    @apply border-b border-foreground/[.06] px-2.5 py-1.5 align-middle text-secondary-foreground first:pl-3.5 last:pr-3.5;
+  }
+  .ui-table tr:last-child td {
+    @apply border-b-0;
+  }
+  /* Masaüstü tablosu: üzerine gelince anında vurgu (geçiş efekti yok) */
+  .ui-table tbody tr {
+    @apply hover:bg-foreground/[.035];
+  }
+}
+
+/* Bildirimler altta ortada çıkar; telefonda sekme çubuğunun üstünde durur (üstüne binmez) */
+@media (max-width: 1023px) {
+  [data-sonner-toaster][data-y-position='bottom'] {
+    bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* Erişilebilirlik: saydamlığı azalt / kontrastı artır ayarlarına uy */
+@media (prefers-reduced-transparency: reduce) {
+  .lg,
+  .lg-thick,
+  .lg-clear {
+    background-image: none;
+    background-color: hsl(var(--card));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .lg-clear {
+    background-color: hsl(0 0% 0% / 0.35);
+  }
+  .ui-card {
+    background-color: hsl(var(--card));
+  }
+  .scroll-edge {
+    display: none;
+  }
+  .ambient {
+    background-image: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .lg,
+  .ui-card {
+    box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.55);
+  }
+  .lg {
+    --lg-a: 0.94;
+    --lg-b: 0.9;
+  }
+  :root {
+    --card-a: 1;
+  }
+}
+
+/* Finans: onay damgası. Kâğıda basılmış mühür gibi hafif eğik, kesik çizgili çift çerçeve. */
+@layer components {
+  .fin-stamp {
+    border-radius: 7px;
+    transform: rotate(-4deg);
+    box-shadow:
+      0 0 0 1.5px hsl(var(--success) / 0.55),
+      inset 0 0 0 2.5px hsl(var(--background) / 0),
+      inset 0 0 0 3px hsl(var(--success) / 0.18);
+    outline: 1px dashed hsl(var(--success) / 0.45);
+    outline-offset: 2px;
+    background: hsl(var(--success) / 0.07);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fin-stamp.is-new {
+      animation: fin-stamp 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    }
+  }
+  @keyframes fin-stamp {
+    0% {
+      transform: rotate(-12deg) scale(1.6);
+      opacity: 0;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: rotate(-4deg) scale(1);
+    }
+  }
+}
+
+/* Tarih seçici (react-day-picker): panelin renkleri */
+.mgb-rdp {
+  --rdp-accent-color: hsl(var(--primary));
+  --rdp-accent-background-color: hsl(var(--primary) / 0.12);
+  --rdp-today-color: hsl(var(--primary));
+  --rdp-day-height: 38px;
+  --rdp-day-width: 38px;
+  --rdp-day_button-height: 36px;
+  --rdp-day_button-width: 36px;
+  --rdp-day_button-border-radius: 999px;
+  --rdp-selected-border: 2px solid hsl(var(--primary));
+  --rdp-nav-height: 2.5rem;
+  font-size: 14px;
+}
+.mgb-rdp .rdp-selected .rdp-day_button {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.mgb-rdp .rdp-dropdowns {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.mgb-rdp .rdp-weekday {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+  text-transform: capitalize;
+}
+
+/* ---------- Yeni tasarım sistemi (?evo=1): docs/DESIGN.md, docs/MOTION.md ----------
+   Kurallar becerilerden: emil-design-eng (süre, eğri), apple-design (malzeme, erişilebilirlik), impeccable (cam yalnız işlevsel).
+   Yalnız <html data-evo> varken geçerli; kapalıyken yukarıdaki görünüm birebir kalır. */
+@layer base {
+  :root[data-evo] {
+    /* lib/motion.ts DUR ve EASE ile aynı (lib/motion.test.ts) */
+    --dur-press: 120ms;
+    --dur-tip: 140ms;
+    --dur-trickle: 2400ms;
+    --dur-menu-in: 180ms;
+    --dur-menu-out: 140ms;
+    --dur-modal-in: 240ms;
+    --dur-modal-out: 180ms;
+    --dur-page: 120ms;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    /* Grafik tonları (components/charts.tsx C): dataviz validate_palette ile ölçüldü.
+       Açık temada yeşil beyaz yüzeyde 3:1 kontrast için koyulaştırıldı. */
+    --chart-success: 135 59% 42%;
+  }
+  /* Koyu tema grafik tonları: açıklık bandına (OKLCH L ≤ 0,75) çekildi; arayüz renkleri değişmez */
+  :root[data-evo].dark {
+    --chart-success: 135 64% 44%;
+    --chart-teal: 189 70% 46%;
+    --chart-orange: 36 100% 42%;
+    --chart-warning: 40 100% 40%;
+  }
+
+  /* Hareketi azalt (apple §14): kayma ve ölçek yok, kısa çapraz solma kalır */
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-evo] *,
+    :root[data-evo] *::before,
+    :root[data-evo] *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-property: opacity, color, background-color, border-color !important;
+      transition-duration: 120ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Yapısal malzeme (kenar çubuğu): daha ağır ve koyu; içeriği ayırır (apple §12) */
+  :root[data-evo] .mat-chrome {
+    --lg-a: 0.7;
+    --lg-b: 0.62;
+    --lg-blur: 34px;
+    --glass: 240 14% 97%;
+  }
+  :root[data-evo].dark .mat-chrome {
+    --lg-a: 0.74;
+    --lg-b: 0.68;
+    --glass: 240 6% 12%;
+  }
+  /* Yüzen katman (menü, popover, pencere, palet): açık camın üstüne açık cam binmez, kalın ve neredeyse opak */
+  :root[data-evo] .mat-overlay {
+    --lg-a: 0.94;
+    --lg-b: 0.9;
+    --lg-blur: 40px;
+  }
+  :root[data-evo].dark .mat-overlay {
+    --glass: 240 4% 17%;
+    --rim: 0.14;
+  }
+  /* Telefon ve tablet: yarı bulanıklık, imleç ışığı yok */
+  @media (pointer: coarse), (max-width: 1023px) {
+    :root[data-evo] .lg {
+      -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.5)) saturate(170%);
+      backdrop-filter: blur(calc(var(--lg-blur) * 0.5)) saturate(170%);
+    }
+    :root[data-evo] .lg-live::after {
+      display: none;
+    }
+  }
+}
+
+/* Pencere kabuğu (?evo=1): kenar çubuğu, araç çubuğu ve durum çubuğu aynı aileden yüzen Liquid Glass adalar
+   (macOS 26); aralarında ve kenarlarda eşit 8 px boşluk, üst ve alt kenarlar hizalı. */
+:root[data-evo] .side-shell {
+  padding: 8px 0 8px 8px;
+}
+:root[data-evo] header.shell-island {
+  border-radius: 14px;
+}
+:root[data-evo] footer.shell-island {
+  border-radius: 10px;
+  background-image: none;
+}
+:root[data-evo] .shell-island::before {
+  display: block;
+}
+:root[data-evo] .shell-island {
+  border-radius: 16px;
+  --lg-a: 0.62;
+  --lg-b: 0.48;
+  --lg-blur: 30px;
+  box-shadow:
+    inset 0 0 0 0.5px hsl(0 0% 100% / var(--rim)),
+    inset 0 1px 0 0 hsl(0 0% 100% / var(--spec)),
+    0 0 0 0.5px hsl(var(--shadow) / 0.08),
+    0 8px 28px -10px hsl(var(--shadow) / calc(var(--lg-shadow) * 0.9));
+}
+/* Seçili öğe: beyaz cam kapsül (renk kutucukta kalır) */
+:root[data-evo] [aria-label='Ana menü'] [data-pill] {
+  background: hsl(0 0% 100% / 0.78);
+  box-shadow:
+    inset 0 0 0 0.5px hsl(0 0% 100% / 0.9),
+    0 1px 3px hsl(var(--shadow) / 0.1);
+}
+:root[data-evo].dark [aria-label='Ana menü'] [data-pill] {
+  background: hsl(0 0% 100% / 0.12);
+  box-shadow: inset 0 0 0 0.5px hsl(0 0% 100% / 0.14);
+}
+@media (pointer: fine) {
+  :root[data-evo] [aria-label='Ana menü'] button {
+    height: 30px;
+  }
+}
+
+/* Koyu temada derinlik (ikinci eleştiri turu #2): zemin saf siyah değil (~#111), ışımalar griye karışıp kısılır;
+   böylece kartlar kenar çizgisine dayanmadan bir açıklık basamağıyla ayrılır. Vurgu rengi (data-accent) korunur. */
+:root[data-evo].dark .ambient {
+  background-color: hsl(240 4% 7%);
+  background-image:
+    radial-gradient(58% 48% at 6% 0%, color-mix(in oklab, color-mix(in oklab, hsl(var(--primary)) 45%, hsl(240 4% 40%)) 16%, transparent), transparent 72%),
+    radial-gradient(44% 44% at 96% 4%, color-mix(in oklab, color-mix(in oklab, hsl(var(--info)) 40%, hsl(240 4% 40%)) 12%, transparent), transparent 72%),
+    radial-gradient(50% 50% at 100% 100%, color-mix(in oklab, color-mix(in oklab, hsl(var(--pink)) 35%, hsl(240 4% 40%)) 9%, transparent), transparent 72%),
+    radial-gradient(54% 54% at 0% 100%, color-mix(in oklab, color-mix(in oklab, hsl(var(--teal)) 40%, hsl(240 4% 40%)) 11%, transparent), transparent 72%);
+}
+/* Kartlar zeminden bir basamak açık (%16 ≈ #282829, zemin %7): soluk yazı (--muted-foreground %66) üstünde ≈ 6:1, AA geçer */
+:root[data-evo].dark .ui-card {
+  background-color: hsl(240 4% 16% / 0.86);
+  box-shadow:
+    inset 0 0 0 0.5px hsl(0 0% 100% / 0.1),
+    inset 0 1px 0 hsl(0 0% 100% / 0.08),
+    0 0 0 0.5px hsl(0 0% 0% / 0.5),
+    0 14px 32px -18px hsl(0 0% 0% / 0.6);
+}
+
+/* Önemli işlem düğmesi (Button onAction): onayda yeşil + çizilen tik, hatada kısa sarsılma (?evo=1).
+   Etiket görünmez olur ama yer tutar: düğme genişliği değişmez. emil-design-eng: bulanık çapraz geçiş. */
+.btn-act-stack {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+.btn-act-label {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+.btn-act-ok {
+  display: none;
+}
+/* Etiket ve onay aynı ızgara hücresinde: düğme ikisinden genişi kadar olur, onay metni taşmaz */
+:root[data-evo] .btn-act-stack {
+  display: inline-grid;
+}
+:root[data-evo] .btn-act-stack > * {
+  grid-area: 1 / 1;
+  justify-content: center;
+}
+:root[data-evo] .btn-act-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  opacity: 0;
+  filter: blur(2px);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-press) var(--ease-out),
+    filter var(--dur-press) var(--ease-out);
+}
+:root[data-evo] .btn-act-ok svg {
+  width: 14px;
+  height: 14px;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  /* Tik geçişle çizilir (anahtar kare değil): yarıda kesilebilir, baştan oynamaz (emil-design-eng) */
+  transition: stroke-dashoffset 320ms var(--ease-out) 60ms;
+}
+:root[data-evo] .btn-act-label {
+  transition: opacity var(--dur-press) var(--ease-out);
+}
+/* Dönüş (çıkış) girişten hızlı: impeccable animate "exit faster than entrance" */
+:root[data-evo] .btn-act {
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease,
+    transform var(--dur-press) var(--ease-out);
+}
+/* Onay dolgusu koyu yeşil: beyaz yazıyla 4,59:1 (WCAG AA; impeccable polish "her durumda kontrast") */
+:root[data-evo] {
+  --success-fill: 140 65% 32%;
+}
+/* Yeşil, gradyan yerine iç gölgeyle dolar. Boşta da aynı katman saydam durur ve listeler katman katman eşleşir:
+   geçişte yalnızca yeşilin saydamlığı değişir, renk araya beyaz karışmadan akar (impeccable hareket denetimi). */
+:root[data-evo] .btn-act {
+  box-shadow: inset 0 0 0 999px hsl(var(--success-fill) / 0);
+}
+:root[data-evo] .btn-act.lg-tint {
+  box-shadow:
+    inset 0 0 0 999px hsl(var(--success-fill) / 0),
+    inset 0 1px 0 hsl(0 0% 100% / 0.5),
+    inset 0 0 0 0.5px hsl(0 0% 100% / 0.22),
+    inset 0 -8px 12px -8px hsl(0 0% 0% / 0.18),
+    0 1px 2px hsl(var(--tint) / 0.3),
+    0 8px 18px -8px hsl(var(--tint) / 0.65);
+}
+:root[data-evo] .btn-act[data-state='ok'],
+:root[data-evo] .btn-act[data-state='error'] {
+  filter: none;
+}
+:root[data-evo] .btn-act[data-state='ok'] {
+  color: white;
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 999px hsl(var(--success-fill)),
+    inset 0 1px 0 hsl(0 0% 100% / 0.22),
+    inset 0 0 0 0.5px hsl(0 0% 100% / 0.22),
+    inset 0 -8px 12px -8px hsl(0 0% 0% / 0.18),
+    0 1px 2px hsl(var(--success-fill) / 0.3),
+    0 8px 18px -8px hsl(var(--success-fill) / 0.65);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+:root[data-evo] .btn-act[data-state='ok'] .btn-act-label,
+:root[data-evo] .btn-act[data-state='busy'] .btn-act-label {
+  opacity: 0;
+}
+.btn-act-spin {
+  display: none;
+}
+:root[data-evo] .btn-act[data-state='busy'] .btn-act-spin {
+  display: inline-flex;
+}
+:root[data-evo] .btn-act[data-state='ok'] .btn-act-ok {
+  opacity: 1;
+  filter: blur(0);
+}
+:root[data-evo] .btn-act[data-state='ok'] .btn-act-ok svg {
+  stroke-dashoffset: 0;
+}
+:root[data-evo] .btn-act[data-state='error'] {
+  animation: evo-shake 320ms var(--ease-out);
+  box-shadow:
+    inset 0 0 0 999px hsl(var(--success-fill) / 0),
+    inset 0 1px 0 hsl(0 0% 100% / 0.5),
+    inset 0 0 0 0.5px hsl(0 0% 100% / 0.22),
+    inset 0 -8px 12px -8px hsl(0 0% 0% / 0.18),
+    0 0 0 2px hsl(var(--destructive) / 0.45),
+    0 8px 18px -8px hsl(var(--destructive) / 0.4);
+}
+@keyframes evo-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+}
+
+/* Hareketi azaltınca onay etiketi bulanıklaşmaz, yalnız solar (impeccable hareket denetimi) */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-evo] .btn-act-ok {
+    filter: none;
+  }
+}
+
+/* Sayfa geçişi yükleme çizgisi (TopLoader, layout.tsx): yalnız transform ve opaklık */
+.top-loader {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-tip) var(--ease-out);
+}
+.top-loader > span {
+  display: block;
+  height: 100%;
+  background: hsl(var(--primary));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.top-loader[data-state='loading'] {
+  opacity: 1;
+}
+.top-loader[data-state='loading'] > span {
+  transform: scaleX(0.85);
+  transition: transform var(--dur-trickle) var(--ease-out);
+}
+.top-loader[data-state='done'] {
+  opacity: 0;
+  transition: opacity var(--dur-tip) var(--ease-out) var(--dur-press);
+}
+.top-loader[data-state='done'] > span {
+  transform: scaleX(1);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+/* Erişilebilirlik ayarları (apple §14): dosyanın en sonunda, yeni kuralların hepsini ezer */
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-evo] .lg,
+  :root[data-evo] .shell-island {
+    background-image: none;
+    background-color: hsl(var(--card));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root[data-evo].dark .ambient {
+    background-image: none;
+  }
+  :root[data-evo].dark .ui-card {
+    background-color: hsl(240 4% 16%);
+  }
+}
+@media (prefers-contrast: more) {
+  :root[data-evo] .lg,
+  :root[data-evo] .shell-island {
+    --lg-a: 0.96;
+    --lg-b: 0.94;
+    box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.55);
+  }
+  :root[data-evo].dark .ui-card {
+    box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.55);
+  }
+}
+
+/* Hareketi azalt: yükleme çizgisi ilerlemez, yalnız tam hâliyle görünüp kaybolur (docs/MOTION.md) */
+@media (prefers-reduced-motion: reduce) {
+  .top-loader > span,
+  .top-loader[data-state] > span {
+    transform: none;
+    transition: none;
+  }
+}

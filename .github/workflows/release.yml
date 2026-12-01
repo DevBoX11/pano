@@ -1,0 +1,211 @@
+name: Yayın oluştur
+
+# Her gönderimde önce güvenlik ve kod kalitesi taraması, tarayıcı testleri ve birim testleri çalışır.
+# Biri bile geçmezse yayın çıkmaz.
+# main dalında, core/config/pano.php içindeki sürüm için henüz bir yayın yoksa paket üretilir, imzalanır
+# ve vX.Y.Z etiketiyle GitHub yayını açılır.
+# Dış eylemler değişmez sürümlerine (commit SHA) sabitlenmiştir; Dependabot ayda bir günceller.
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guvenlik:
+    name: Güvenlik ve kod kalitesi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sodium, zip, gd, fileinfo
+          tools: composer:v2
+          coverage: none
+
+      - name: Bağımlılıklar (kilit dosyasından)
+        working-directory: core
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Bilinen açıklar (PHP paketleri)
+        working-directory: core
+        run: composer audit --abandoned=report
+
+      - name: Kod denetimi (Larastan)
+        working-directory: core
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+      - name: Kod düzeni (Pint)
+        working-directory: core
+        run: vendor/bin/pint --test
+
+      - name: Sürüm yükseltme önerileri (Rector, yalnızca rapor)
+        working-directory: core
+        run: vendor/bin/rector --dry-run --no-progress-bar | tail -3 || true
+
+      - name: Güvenlik kuralları (Semgrep)
+        run: |
+          docker run --rm -v "$PWD:/src" semgrep/semgrep:1.140.0 semgrep scan --metrics=off --error \
+            --config p/php --config p/react --config p/typescript --config p/secrets \
+            /src/core/app /src/core/routes /src/core/resources /src/web/src
+
+      - name: Sızan gizli bilgi (Gitleaks)
+        run: |
+          git config --global --add safe.directory /repo
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.28.0 git /repo --redact --config /repo/.gitleaks.toml --exit-code 1
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Bilinen açıklar (arayüz paketleri)
+        working-directory: web
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Arayüz denetimi (ESLint, Prettier, Knip)
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          npm run format:check
+          npm run knip
+
+  tarayici:
+    name: Tarayıcı ve erişilebilirlik testleri
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: kok-e2e
+          MARIADB_DATABASE: pano
+          MARIADB_USER: pano
+          MARIADB_PASSWORD: pano-e2e
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, sodium, zip, gd, fileinfo
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Paneli derle
+        run: |
+          (cd core && composer install --no-interaction --no-progress --prefer-dist)
+          (cd web && npm ci --no-audit --no-fund)
+          python3 build.py
+
+      - name: Paneli boş bir veritabanıyla çalıştır
+        run: |
+          cd dist/panel
+          php -r 'file_put_contents("config.php", "<?php\nreturn ".var_export(["db_host"=>"127.0.0.1","db_port"=>3306,"db_name"=>"pano","db_user"=>"pano","db_pass"=>"pano-e2e","app_key"=>base64_encode(random_bytes(32))], true).";\n");'
+          PHP_CLI_SERVER_WORKERS=4 nohup php -S 127.0.0.1:8114 -t . > /tmp/php-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -H 'X-Pano: 1' 'http://127.0.0.1:8114/api.php?action=status' && break; sleep 1; done
+
+      - name: Testler
+        working-directory: web
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+        env:
+          CI: '1'
+          E2E_BASE: http://127.0.0.1:8114/
+
+      - name: Hata olursa rapor
+        if: failure()
+        run: tail -50 /tmp/php-server.log
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: tarayici-raporu
+          path: web/playwright-report
+          retention-days: 7
+
+  release:
+    name: Test ve yayın
+    needs: [guvenlik, tarayici]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Sürümü oku
+        id: ver
+        run: |
+          v=$(grep -oP "'version' => '\K[0-9.]+" core/config/pano.php)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" >/dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sodium, zip, gd, fileinfo
+          tools: composer:v2
+          coverage: none
+
+      - name: Bağımlılıklar (kilit dosyasından)
+        working-directory: core
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Testler
+        working-directory: core
+        # Paralel (paratest): her işlem tests/bootstrap.php ile kendi geçici panel klasörünü ve bellek veritabanını kurar
+        run: vendor/bin/paratest --processes=$(nproc)
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Arayüz testleri
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit
+          npm test
+
+      - name: Paket üret ve imzala
+        if: github.ref == 'refs/heads/main' && steps.ver.outputs.exists == 'false'
+        run: python3 build.py
+        env:
+          PANO_SIGNING_KEY: ${{ secrets.PANO_SIGNING_KEY }}
+          PANO_REQUIRE_SIGNATURE: '1'
+
+      - name: İmzayı doğrula
+        if: github.ref == 'refs/heads/main' && steps.ver.outputs.exists == 'false'
+        run: |
+          php -r '$keys=require "core/config/update-keys.php"; $m=file_get_contents("dist/panel/manifest.json"); $s=base64_decode(trim(file_get_contents("dist/panel/manifest.sig")),true);
+            if(!$keys){fwrite(STDERR,"core/config/update-keys.php boş\n"); exit(1);} foreach($keys as $k){ if(sodium_crypto_sign_verify_detached($s,$m,base64_decode($k))){ echo "imza tamam\n"; exit(0);} } fwrite(STDERR,"imza paneldeki anahtarla tutmuyor\n"); exit(1);'
+
+      - name: Yayını oluştur
+        if: github.ref == 'refs/heads/main' && steps.ver.outputs.exists == 'false'
+        run: |
+          v="${{ steps.ver.outputs.version }}"
+          python3 -c "import json;m=json.load(open('dist/panel/manifest.json'));print('\n'.join('- '+c for c in m['changes']) or '- Güncelleme')" > notes.md
+          gh release create "v$v" "dist/moganbox-panel-v$v.zip" --title "Panel $v" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

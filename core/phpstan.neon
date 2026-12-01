@@ -1,0 +1,12 @@
+# Larastan: Laravel'e özel statik kod denetimi. Bilinen eski uyarılar phpstan-baseline.neon'da;
+# yeni kodda yeni uyarı çıkarsa yayın durur.
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 5
+    paths:
+        - app
+        - routes
+    tmpDir: .phpstan-cache

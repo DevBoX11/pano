@@ -1,0 +1,12 @@
+# Gitleaks: koda yanlışlıkla yazılan şifre, anahtar ve tokenları yakalar.
+# Testlerdeki sahte anahtarlar (gerçek değil) aşağıda hariç tutulur.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Testlerdeki sahte Gemini anahtarları"
+regexes = ['''AIzaSy(TEST|E2E|YANLIS)[A-Za-z0-9_\-]*''', '''AQ\.Ab8RN6Lx_example[A-Za-z0-9_.\-]*''', '''tvly-dev-(TEST|YANLIS)[A-Za-z0-9_\-]*''']
+
+[[allowlists]]
+description = "Tarayıcı testlerinin geçici, yalnızca GitHub'daki deneme veritabanında kullanılan değerleri"
+regexes = ['''pano-e2e|pano-yerel|kok-e2e|yonetici-12345|Mavi-Göl-Sabahı-Panel-2026!''']

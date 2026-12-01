@@ -1,0 +1,22 @@
+dist/
+__pycache__/
+*.pyc
+config.php
+web/node_modules/
+web/dist/
+/storage/
+core/vendor/
+core/composer.local.json
+core/composer.local.lock
+core/.phpunit.cache/
+core/.phpunit.result.cache
+core/bootstrap/cache/*.php
+core/.phpstan-cache/
+web/e2e/.results/
+web/playwright-report/
+
+# impeccable hareket yakalama kanıtları ve deneme sayfası (yerel)
+.impeccable/review/
+.impeccable/mc/
+.impeccable/mocks/
+.impeccable/questions/

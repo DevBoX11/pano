@@ -1,0 +1,457 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property App\\Models\\Passkey\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/AccountController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Passkey\:\:\$last_used_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/AccountController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Passkey\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/AccountController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Api/AccountController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, name\: mixed, created_at\: mixed, last_used_at\: mixed\}, Closure\(App\\Models\\Passkey\)\: array\{id\: int, name\: mixed, created_at\: mixed, last_used_at\: mixed\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/AccountController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/BoardController.php
+
+		-
+			message: '#^Parameter \#2 \$remember of method Illuminate\\Contracts\\Auth\\StatefulGuard\:\:login\(\) expects bool, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Http/Controllers/Api/SessionController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Share\:\:\$board_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/ShareController.php
+
+		-
+			message: '#^Parameter \#2 \$remember of method Illuminate\\Contracts\\Auth\\StatefulGuard\:\:login\(\) expects bool, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/InstallController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Board.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Doc\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Doc.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AuditEntry\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Audit/AuditLog.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AuditEntry\:\:\$detail\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Audit/AuditLog.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AuditEntry\:\:\$event\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Audit/AuditLog.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AuditEntry\:\:\$ip\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Audit/AuditLog.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AuditEntry\:\:\$user_agent\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Audit/AuditLog.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AuditEntry\:\:\$username\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Audit/AuditLog.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\AuditEntry\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Audit/AuditLog.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Services/Auth/RecoveryCodes.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LoginSession\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Auth/SessionRegistry.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LoginSession\:\:\$ip\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Auth/SessionRegistry.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LoginSession\:\:\$last_seen\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Auth/SessionRegistry.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LoginSession\:\:\$method\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Auth/SessionRegistry.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LoginSession\:\:\$ua\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Auth/SessionRegistry.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LoginSession\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Auth/SessionRegistry.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\LoginSession\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Auth/SessionRegistry.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Passkey\:\:\$pubkey\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Auth/WebAuthn.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Passkey\:\:\$sign_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Auth/WebAuthn.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Passkey\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Auth/WebAuthn.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$card_count\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Backup/DataBackup.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Backup/DataBackup.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Backup/DataBackup.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$rev\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/Backup/DataBackup.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Doc\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Backup/DataBackup.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Doc\:\:\$rev\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/Backup/DataBackup.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Doc\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Backup/DataBackup.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Board\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Backup/DataBackup.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Doc\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Backup/DataBackup.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$card_count\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$rev\.$#'
+			identifier: property.notFound
+			count: 9
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Board\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\BoardVersion\:\:\$card_count\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\BoardVersion\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\BoardVersion\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\BoardVersion\:\:\$note\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\BoardVersion\:\:\$rev\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\BoardVersion\:\:\$username\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Board\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\BoardVersion\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Boards/Boards.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Doc\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Doc\:\:\$rev\.$#'
+			identifier: property.notFound
+			count: 9
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Doc\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\DocVersion\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\DocVersion\:\:\$data\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\DocVersion\:\:\$note\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\DocVersion\:\:\$rev\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\DocVersion\:\:\$size\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\DocVersion\:\:\$username\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\DocVersion\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Docs/Docs.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: app/Services/Finance/Ledger.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''expense''\|''income'' and ''transfer'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: app/Services/Finance/Ledger.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: app/Services/Finance/Rates.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: app/Services/Finance/Rates.php
+
+		-
+			message: '#^Offset ''mime'' on array\{0\: int\<1, max\>, 1\: int\<1, max\>, 2\: int, 3\: string, mime\: string, channels\?\: int, bits\?\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Images/ImageStore.php
+
+		-
+			message: '#^Offset 0 on array\{0\: int\<0, max\>, 1\: int\<0, max\>, 2\: int, 3\: string, mime\: string, channels\?\: int, bits\?\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Images/ImageStore.php
+
+		-
+			message: '#^Offset 1 on array\{0\: int\<1, max\>, 1\: int\<0, max\>, 2\: int, 3\: string, mime\: string, channels\?\: int, bits\?\: int\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/Images/ImageStore.php
+
+		-
+			message: '#^Call to an undefined method Symfony\\Component\\Mailer\\Transport\\Smtp\\Stream\\AbstractStream\:\:setTimeout\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/Mail/Mailer.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Share\:\:\$board_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Shares/Shares.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Share\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Shares/Shares.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Share\:\:\$expires_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Shares/Shares.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Share\:\:\$last_view_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Shares/Shares.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Share\:\:\$token\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Shares/Shares.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Share\:\:\$views\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Shares/Shares.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: app/Services/System/Upgrade.php
